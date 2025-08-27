@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PolluCalc – Calculate</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="script.js"></script>
+  <script src="state-city-data.js"></script>
+</head>
+<body class="calculate-bg">
+  <nav>
+    <a href="home.html">Home</a>
+    <a href="index.html">Calculator</a>
+    <a href="compare.html">Compare</a>
+    <div class="spacer"></div>
+    <button onclick="toggleTheme()">Toggle Theme</button>
+  </nav>
+
+  <div class="container">
+    <h2 id="title">Pollution Exposure Calculator</h2>
+    <p id="desc">Check your daily air pollution exposure.</p>
+
+    <label for="state">Select State/UT:</label>
+    <select id="state" onchange="updateCities()">
+      <option value="">--Select State/UT--</option>
+      <option value="Tamil Nadu">Tamil Nadu</option>
+      <option value="Maharashtra">Maharashtra</option>
+      <option value="Delhi">Delhi</option>
+      <option value="Karnataka">Karnataka</option>
+      <option value="Uttar Pradesh">Uttar Pradesh</option>
+      <option value="West Bengal">West Bengal</option>
+      <option value="Gujarat">Gujarat</option>
+      <option value="Rajasthan">Rajasthan</option>
+      <option value="Madhya Pradesh">Madhya Pradesh</option>
+      <option value="Andhra Pradesh">Andhra Pradesh</option>
+      <option value="Telangana">Telangana</option>
+      <option value="Bihar">Bihar</option>
+      <option value="Punjab">Punjab</option>
+      <option value="Haryana">Haryana</option>
+      <option value="Odisha">Odisha</option>
+      <option value="Chhattisgarh">Chhattisgarh</option>
+      <option value="Kerala">Kerala</option>
+      <option value="Jharkhand">Jharkhand</option>
+      <option value="Assam">Assam</option>
+      <option value="Uttarakhand">Uttarakhand</option>
+      <option value="Himachal Pradesh">Himachal Pradesh</option>
+      <option value="Tripura">Tripura</option>
+      <option value="Manipur">Manipur</option>
+      <option value="Meghalaya">Meghalaya</option>
+      <option value="Nagaland">Nagaland</option>
+      <option value="Mizoram">Mizoram</option>
+      <option value="Sikkim">Sikkim</option>
+      <option value="Arunachal Pradesh">Arunachal Pradesh</option>
+      <option value="Goa">Goa</option>
+      <option value="Jammu & Kashmir">Jammu & Kashmir</option>
+      <option value="Ladakh">Ladakh</option>
+      <option value="Chandigarh">Chandigarh</option>
+      <option value="Puducherry">Puducherry</option>
+      <option value="Andaman & Nicobar Islands">Andaman & Nicobar Islands</option>
+      <option value="Dadra & Nagar Haveli and Daman & Diu">Dadra & Nagar Haveli and Daman & Diu</option>
+      <option value="Lakshadweep">Lakshadweep</option>
+    </select>
+
+    <label for="city">Select City:</label>
+    <select id="city">
+      <option value="">--Select City--</option>
+      <option value="manual">Other (Enter manually)</option>
+    </select>
+
+    <div id="manualAQI" style="display:none;">
+      <label for="manualInput">Enter AQI:</label>
+      <input type="number" id="manualInput" min="0">
+    </div>
+
+    <label for="hours">Hours Spent Outdoors (per day):</label>
+    <input type="text" id="hours" min="0" step="0.1">
+
+    <label for="time">Time of Day:</label>
+    <select id="time">
+      <option value="1">Morning</option>
+      <option value="1.2">Afternoon</option>
+      <option value="0.9">Evening</option>
+      <option value="0.7">Night</option>
+    </select>
+
+    <label for="activity">Activity Level:</label>
+    <select id="activity">
+      <option value="0.8">Very Light (standing)</option>
+      <option value="1.0">Light (walking)</option>
+      <option value="1.5">Moderate (cycling)</option>
+      <option value="2.0">Heavy (jogging)</option>
+      <option value="2.5">Very Heavy (sports)</option>
+    </select>
+
+    <label for="days">Days per Week:</label>
+    <input type="number" id="days" min="1" max="7">
+
+    <label for="age">Select Age Group:</label>
+    <select id="age">
+      <option value="adult">Adult</option>
+      <option value="child">Child</option>
+      <option value="elderly">Elderly</option>
+    </select>
+
+    <button onclick="calculateDose()">Calculate Exposure</button>
+    <button onclick="location.href='compare.html'">Compare Previous</button>
+
+    <div class="result" id="result" style="display:none;"></div>
+    <button id="pdf" style="display:none;" onclick="downloadPDF()">Download Result as PDF</button>
+  </div>
+
+  <footer>
+    <p> &copy; 2025 PolluCalc. Built for awareness and insight. </p>
+  </footer>
+<!-- 
+  <script src="script.js"></script>
+  <script src="state-city-data.js"></script> -->
+</body>
+</html>

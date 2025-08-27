@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Compare Pollution Exposure</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <body class="compare-bg">
+  <div class="container">
+    <h2>Compare Exposure</h2>
+    <div class="result" id="comparison"></div>
+    <button onclick="goBack()">Back to Calculator</button>
+  </div>
+
+  <script>
+    const prev = localStorage.getItem("prevDose");
+    const current = localStorage.getItem("currentDose");
+
+    let result = "";
+    if (!prev) {
+      result = "No previous exposure record found.";
+    } else if (!current) {
+      result = `Previous Exposure: ${prev}<br>Calculate current dose from homepage.`;
+    } else {
+      const diff = (parseFloat(current) - parseFloat(prev)).toFixed(2);
+      const trend = diff > 0 ? "increased" : diff < 0 ? "decreased" : "unchanged";
+      result = `<strong>Previous Dose:</strong> ${prev}<br>
+                <strong>Current Dose:</strong> ${current}<br>
+                <strong>Exposure has:</strong> ${trend} (${diff})`;
+    }
+
+    document.getElementById("comparison").innerHTML = result;
+
+    function goBack() {
+      window.location.href = "index.html";
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PolluCalc – Home</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="home-bg">
+  <nav>
+    <a href="home.html">Home</a>
+    <a href="index.html">Calculator</a>
+    <a href="compare.html">Compare</a>
+    <div class="spacer"></div>
+    <button onclick="toggleTheme()">Toggle Theme</button>
+  </nav>
+
+  <div class="container">
+    <h1>Welcome to Pollution Exposure Calculator</h1>
+    <p>Your tool to estimate personal air pollution exposure and risk.</p>
+    <button onclick="location.href='index.html'">Start Calculation</button>
+  </div>
+  <footer>
+    <p>&copy; 2025 PolluCalc. Built for awareness and insight.</p>
+  </footer>
+  <script>
+    function toggleTheme() {
+      document.body.classList.toggle("dark");
+    }
+  </script>
+</body>
+</html>
